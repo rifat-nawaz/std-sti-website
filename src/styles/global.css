@@ -212,7 +212,7 @@ a.card:hover { border-color: var(--brand); box-shadow: 0 6px 20px rgba(10, 63, 6
 .side-cta .t { font-family: var(--serif); font-weight: 600; color: #fff; font-size: 21px; line-height: 1.25; }
 .side-cta ul { margin: 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.5; display: flex; flex-direction: column; gap: 6px; }
 .side-cta li::before { content: '✓'; color: var(--cta); font-weight: 700; margin-right: 8px; }
-.side-cta .cta-note { color: #b9d3cd; }
+.side-cta .cta-note { color: #d3e7e2; opacity: 1; }
 .side-cta a.free { color: #fff; font-size: 14px; }
 @media (max-width: 900px) { .sticky { position: static; } .side .toc-block { display: none; } }
 
@@ -256,6 +256,7 @@ a.card:hover { border-color: var(--brand); box-shadow: 0 6px 20px rgba(10, 63, 6
 .foot-grid { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; padding: 52px 20px 28px; }
 .foot-grid nav { display: flex; flex-direction: column; gap: 8px; flex: 1 1 160px; }
 .foot-grid .h { font-weight: 600; color: #fff; }
+.foot-legal a { text-decoration: underline; }
 .foot-legal { border-top: 1px solid rgba(255,255,255,.14); padding: 20px; font-size: 13px; line-height: 1.6; color: #b9d3cd; }
 @media print { .site-header, .site-footer, .next, .side, .cta-top, .cta-mid { display: none !important; } }
 .panel { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; }
