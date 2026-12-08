@@ -1,0 +1,160 @@
+---
+// Free and low-cost testing finder. Results come from public HRSA health center data,
+// stored as small regional files on this site (scripts/update_clinics.py, refreshed monthly).
+// The ZIP code never leaves the browser; only the region's file is requested.
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ShareBar from '../components/ShareBar.astro';
+import OfferLink from '../components/OfferLink.astro';
+import { SITE } from '../config/site';
+import { absolute, formatDate } from '../lib/paths';
+import meta from '../../public/data/clinics/meta.json';
+
+const path = '/find-free-std-testing-near-you/';
+const title = 'Find Free or Low-Cost STD Testing Near You';
+const dataDate = formatDate(new Date(`${meta.updated}T12:00:00`));
+const count = meta.clinics.toLocaleString('en-US');
+
+const faq = [
+  { q: 'Is STD testing at a community health center really free?', a: 'Federally funded health centers charge on a sliding scale based on your income and family size, and they cannot turn you away because you can\'t pay. For many people testing is free or costs very little. Call ahead and ask what you would pay.' },
+  { q: 'Do I need health insurance?', a: 'No. Health centers see people with or without insurance, including people on Medicaid or Medicare. Bring proof of income if you want the sliding-scale price.' },
+  { q: 'Which tests should I ask for?', a: 'It depends on your situation. Many people ask for chlamydia, gonorrhea, HIV and syphilis. Our guide to <a href="/std-testing/full-std-panel/">full STD panels</a> explains what each test covers, and the <a href="/std-testing/window-period/">window period calculator</a> shows when a test can give a reliable result.' },
+  { q: 'Will my visit be confidential?', a: 'Clinics must keep your health information private under federal law. Every US state lets minors consent to STD services on their own, though some details vary by state. See <a href="/std-testing/confidential-testing/">confidential testing</a>.' },
+  { q: 'What other free options are there?', a: 'Local health department STD clinics, family planning clinics, Planned Parenthood health centers and college health centers often test for free or at low cost. Our <a href="/std-testing/free-testing/">free testing guide</a> covers each one.' },
+  { q: 'Is my ZIP code saved or shared?', a: 'No. The search runs on your device. The page downloads a list of health centers for your region from our own site, and your ZIP code is never sent, stored or tracked.' },
+];
+
+const schema = [
+  { '@type': 'WebPage', name: title, url: absolute(path), description: `Search ${count} community health centers by ZIP code for free or low-cost STD testing.`, isPartOf: { '@id': `${SITE.url}/#website` } },
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) },
+];
+---
+<Base title={`${title} | ${SITE.name}`} description={`Enter your ZIP code to find community health centers near you that offer free or low-cost STD testing, with or without insurance. No sign-up, nothing saved.`} schema={schema}>
+  <div class="wrap" style="max-width: 900px;">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'STD Testing', href: '/std-testing/' }, { name: 'Find free testing near you' }]} />
+    <header class="page-head">
+      <h1>{title}</h1>
+      <p class="lede">Search {count} community health centers across the US. They offer testing at low or no cost based on your income, with or without insurance.</p>
+      <div class="head-meta" style="border: 0; padding: 0;">
+        <span class="finder-note">Data from the US Health Resources and Services Administration (HRSA), updated {dataDate}.</span>
+        <ShareBar title={title} url={absolute(path)} variant="compact" />
+      </div>
+    </header>
+
+    <section class="tool finder" aria-labelledby="finder-h" data-finder>
+      <h2 id="finder-h">Search by ZIP code</h2>
+      <form class="finder-form" data-finder-form novalidate>
+        <label for="finder-zip">Your ZIP code</label>
+        <div class="finder-row">
+          <input id="finder-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="e.g. 10458" required />
+          <button type="submit" class="btn">Find testing</button>
+        </div>
+      </form>
+      <p class="note">Your ZIP code stays on your device. Nothing is saved or tracked.</p>
+      <noscript><p class="note">The search needs JavaScript. See our <a href="/std-testing/free-testing/">free testing guide</a> for other ways to find a clinic.</p></noscript>
+      <div class="finder-results" aria-live="polite" data-finder-out></div>
+    </section>
+
+    <aside class="finder-home" aria-labelledby="home-h">
+      <div>
+        <h2 id="home-h">Prefer to test at home?</h2>
+        <p>Order a lab-processed kit online, collect your sample in private and get results in a few days. No clinic visit needed.</p>
+        <p class="small">Partner link: we may earn a commission, at no cost to you. <a href="/how-we-make-money/">How we make money</a></p>
+      </div>
+      <OfferLink variant="btn-cta" />
+    </aside>
+
+    <div class="prose" style="margin-top: 40px;">
+      <h2>What to ask when you call</h2>
+      <ul>
+        <li>Do you test for STDs, and which infections do you test for?</li>
+        <li>What will it cost me? Do you have a sliding fee, and what proof of income should I bring?</li>
+        <li>Do I need an appointment, or can I walk in?</li>
+        <li>How and when will I get my results?</li>
+        <li>If a result is positive, can I get care there?</li>
+      </ul>
+      <p>Not sure what happens at the visit? Read <a href="/std-testing/clinic-visit/">what to expect at a clinic visit</a>.</p>
+
+      <h2>About these health centers</h2>
+      <p>The list includes community health centers funded by the federal government. They serve everyone, and they offer reduced fees based on income. The list leaves out school-based sites, which usually serve only their students, mobile clinics without a fixed address, and confidential shelter locations.</p>
+      <p>Hours and services change. Always call before you go. If a center doesn't test for STDs, ask where they send patients who need testing.</p>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Frequently asked questions</h2>
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p set:html={f.a} />
+        </details>
+      ))}
+    </section>
+
+    <ShareBar title={title} url={absolute(path)} />
+    <p class="finder-note" style="margin-top: 28px;">Source: HRSA Health Center Service Delivery Sites and the US Census Bureau ZIP code (ZCTA) file. Listings are provided for information only and are not an endorsement. This page gives general information, not medical advice.</p>
+  </div>
+</Base>
+
+<script>
+  import { normalizeZip, tilesAround, nearest, RADII, ENOUGH, type Clinic, type Found } from '../lib/clinicFinder';
+  const root = document.querySelector<HTMLElement>('[data-finder]')!;
+  const form = root.querySelector<HTMLFormElement>('[data-finder-form]')!;
+  const input = root.querySelector<HTMLInputElement>('#finder-zip')!;
+  const out = root.querySelector<HTMLElement>('[data-finder-out]')!;
+  const cache = new Map<string, Promise<unknown>>();
+  const getJson = (url: string) => {
+    if (!cache.has(url)) cache.set(url, fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    return cache.get(url)!;
+  };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const show = (html: string) => { out.innerHTML = html; };
+
+  const card = ({ clinic: c, miles }: Found) => {
+    const [name, addr, city, st, zip, phone] = c;
+    const full = `${addr}, ${city}, ${st} ${zip}`;
+    const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name}, ${full}`)}`;
+    const tel = phone.replace(/[^\d+]/g, '');
+    return `<li class="finder-card">
+      <div class="finder-card-main"><b>${esc(name)}</b><span>${esc(full)}</span></div>
+      <span class="finder-miles">${miles < 0.1 ? '< 0.1' : miles.toFixed(1)} mi</span>
+      <div class="finder-actions">
+        ${tel ? `<a class="share-btn" href="tel:${esc(tel)}">Call ${esc(phone)}</a>` : ''}
+        <a class="share-btn" href="${maps}" target="_blank" rel="noopener noreferrer">Directions</a>
+      </div>
+    </li>`;
+  };
+
+  // Clearly labelled partner option, shown once inside the results.
+  const homeCard = `<li class="finder-card finder-card-home">
+      <div class="finder-card-main"><b>Prefer to test at home?</b><span>Order a lab-processed kit online and collect your sample in private. Partner link: we may earn a commission.</span></div>
+      <div class="finder-actions"><a class="btn btn-cta" href="/go/k1/" rel="sponsored nofollow noopener" target="_blank">Order an at-home test<span class="sr-only"> (partner link, opens in a new tab)</span></a></div>
+    </li>`;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const zip = normalizeZip(input.value);
+    if (!zip) { show('<p class="finder-msg">Enter a 5-digit ZIP code, for example 10458.</p>'); input.focus(); return; }
+    show('<p class="finder-msg">Searching…</p>');
+    const [zips, meta] = await Promise.all([getJson(`/data/zip/${zip.slice(0, 2)}.json`), getJson('/data/clinics/meta.json')]) as [Record<string, [number, number]> | null, { tiles: string[] } | null];
+    if (!meta) { show('<p class="finder-msg">Something went wrong loading the list. Please try again.</p>'); return; }
+    const point = zips?.[zip];
+    if (!point) { show(`<p class="finder-msg">We couldn't find ZIP code ${zip}. Try a nearby residential ZIP code.</p>`); return; }
+    const [lat, lon] = point;
+    const tiles = new Set(meta.tiles);
+    let found: Found[] = [];
+    let radius = RADII[0];
+    for (radius of RADII) {
+      const ids = tilesAround(lat, lon, radius).filter((t) => tiles.has(t));
+      const lists = await Promise.all(ids.map((t) => getJson(`/data/clinics/${t}.json`))) as (Clinic[] | null)[];
+      found = nearest(lat, lon, lists.flatMap((l) => l ?? []), radius);
+      if (found.length >= ENOUGH) break;
+    }
+    if (!found.length) {
+      show(`<p class="finder-msg"><b>No health centers found within ${radius} miles of ${zip}.</b> Try a nearby ZIP code, or search the <a href="https://gettested.cdc.gov/" target="_blank" rel="noopener noreferrer">CDC's GetTested locator</a>, which also lists health department and family planning clinics.</p>`);
+      return;
+    }
+    show(`<p class="finder-msg"><b>${found.length} health center${found.length === 1 ? '' : 's'} near ${zip}</b>, closest first. Call ahead to confirm STD testing and cost.</p>
+      <ol class="finder-list">${found.map((f, i) => card(f) + (i === 2 && found.length > 3 ? homeCard : '')).join('')}</ol>
+      <p class="finder-note">Can't find what you need? The <a href="https://gettested.cdc.gov/" target="_blank" rel="noopener noreferrer">CDC's GetTested locator</a> also lists health department and family planning clinics.</p>`);
+  });
+</script>

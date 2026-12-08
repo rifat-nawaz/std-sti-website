@@ -8,7 +8,7 @@ pageType: article
 primaryQuery: free std testing
 riskLevel: standard
 affiliate: none
-answer: "Your local <strong>health department STD clinic</strong> is usually the cheapest place to test, often free. Use the CDC's <a href=\"https://gettested.cdc.gov/\">GetTested</a> locator to find testing by ZIP code, and check whether your insurance covers screening at no cost."
+answer: "Your local <strong>health department STD clinic</strong> is usually the cheapest place to test, often free. Use our <a href=\"/find-free-std-testing-near-you/\">free testing finder</a> to find a low-cost community health center by ZIP code, and check whether your insurance covers screening at no cost."
 takeaways:
   - "Health department sexual health clinics test at low or no cost, regardless of insurance."
   - "Community health centers charge on a sliding scale based on income."

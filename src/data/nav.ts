@@ -2,6 +2,7 @@
 // the build check fails on a broken menu link.
 export const TESTING_MENU = [
   { href: '/std-testing/best-at-home-std-tests/', label: 'Best STD test kits', desc: 'Full-panel kits compared' },
+  { href: '/find-free-std-testing-near-you/', label: 'Find free testing near you', desc: 'Low-cost clinics by ZIP code' },
   { href: '/std-testing/window-period/', label: 'Window period calculator', desc: 'When a test can give a reliable result' },
   { href: '/std-testing/reading-results/', label: 'How to read your results', desc: 'Positive, negative, reactive and more' },
   { href: '/std-testing/', label: 'All testing guides', desc: '' },
