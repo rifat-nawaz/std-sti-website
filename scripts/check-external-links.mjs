@@ -5,13 +5,15 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
+// The site's own domain (canonical and og:url links) is not an external link: skip it.
+const OWN = readFileSync(new URL('../src/config/site.ts', import.meta.url), 'utf8').match(/url: '(https?:\/\/[^']+)'/)[1];
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const urls = new Map();
 for (const f of walk(DIST).filter((f) => f.endsWith('.html'))) {
   const html = readFileSync(f, 'utf8');
   for (const m of html.matchAll(/href="(https?:\/\/[^"]+)"/g)) {
     const u = m[1].replace(/&amp;/g, '&');
-    if (/example\.com|schema\.org/.test(u)) continue;
+    if (/example\.com|schema\.org/.test(u) || u.startsWith(OWN)) continue;
     urls.set(u, (urls.get(u) || 0) + 1);
   }
 }
