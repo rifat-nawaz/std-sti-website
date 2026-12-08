@@ -11,7 +11,7 @@ affiliate: light
 offer: k1
 answer: "Syphilis is a bacterial STD that starts with a <strong>painless sore</strong>, then can cause a rash, and can later damage the brain, eyes and heart if untreated. A blood test finds it, and it is <strong>curable</strong> with treatment from a clinician."
 takeaways:
-  - "More than 209,000 cases of syphilis were reported in the US in 2023."
+  - "More than 190,000 cases of syphilis were reported in the US in 2024, down 9% from 2023."
   - "The first sign is often a firm, painless sore that heals on its own, so it's easy to miss."
   - "Syphilis can affect the eyes, ears and brain at any stage. Vision or hearing changes need urgent care."
   - "Syphilis is curable at every stage. A clinician decides the treatment based on the stage."
@@ -28,6 +28,10 @@ faq:
   - q: "Is syphilis spread by kissing?"
     a: "It can be, if there's a sore or rash in or around the mouth. It's mainly spread through direct contact with a sore during vaginal, anal or oral sex."
 sources:
+  - publisher: "Centers for Disease Control and Prevention"
+    title: "Sexually Transmitted Infections Surveillance, 2024 (Provisional)"
+    year: 2025
+    url: "https://www.cdc.gov/sti-statistics/annual/index.html"
   - publisher: "Centers for Disease Control and Prevention"
     title: "Sexually Transmitted Infections Treatment Guidelines, 2021: Syphilis"
     year: 2021
@@ -48,7 +52,7 @@ related:
   - std-testing/reading-results
   - std-testing/window-period
 published: 2026-10-31
-updated: 2026-10-31
+updated: 2026-12-08
 ---
 
 ## What is syphilis?

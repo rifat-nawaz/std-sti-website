@@ -9,13 +9,15 @@
     "preview": "astro preview",
     "check:content": "node scripts/check-site.mjs",
     "check:launch": "SITE_ENV=production astro build && node scripts/check-site.mjs --strict",
-    "check:links": "node scripts/check-external-links.mjs"
+    "check:links": "node scripts/check-external-links.mjs",
+    "test": "TZ=America/New_York node --test \"tests/*.test.ts\" && TZ=Asia/Kolkata node --test \"tests/*.test.ts\""
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.4",
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/sitemap": "3.7.7",
     "@fontsource-variable/literata": "5.2.8",
     "@fontsource-variable/public-sans": "5.2.7",
-    "astro": "6.4.8"
+    "astro": "7.4.14"
   },
   "engines": {
     "node": "22.x"

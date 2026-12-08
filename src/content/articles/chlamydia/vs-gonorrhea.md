@@ -20,6 +20,10 @@ faq:
     a: "Usually yes. Most labs run both on one urine or swab sample."
 sources:
   - publisher: "Centers for Disease Control and Prevention"
+    title: "Sexually Transmitted Infections Surveillance, 2024 (Provisional)"
+    year: 2025
+    url: "https://www.cdc.gov/sti-statistics/annual/index.html"
+  - publisher: "Centers for Disease Control and Prevention"
     title: "Sexually Transmitted Infections Treatment Guidelines, 2021: Chlamydial Infections"
     year: 2021
     url: "https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm"
@@ -35,7 +39,7 @@ related:
   - gonorrhea/index
   - chlamydia/index
 published: 2026-11-01
-updated: 2026-11-01
+updated: 2026-12-08
 ---
 
 ## Side by side
@@ -43,7 +47,7 @@ updated: 2026-11-01
 | | Chlamydia | Gonorrhea |
 |---|---|---|
 | Cause | *Chlamydia trachomatis* bacteria | *Neisseria gonorrhoeae* bacteria |
-| Reported US cases, 2023 | About 1.65 million | About 600,000 |
+| Reported US cases, 2024 (provisional) | About 1.5 million | 543,409 |
 | Symptoms | Usually none | Often none in women; more often noticeable in men |
 | Discharge | Clear or cloudy, often mild | Often thicker, yellow or green |
 | Test | NAAT on urine or swab | Same NAAT, usually the same sample |

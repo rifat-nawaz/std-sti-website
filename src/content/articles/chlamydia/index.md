@@ -11,7 +11,7 @@ affiliate: light
 offer: k1
 answer: "Chlamydia is a common bacterial STD that <strong>usually causes no symptoms</strong> but can damage fertility if it isn't treated. A simple urine or swab test finds it, and it is <strong>curable</strong> with treatment from a clinician."
 takeaways:
-  - "About 1.65 million cases were reported in the US in 2023, more than half in people aged 15 to 24."
+  - "About 1.5 million cases were reported in the US in 2024, more than half in people aged 15 to 24."
   - "Most people with chlamydia have no symptoms, so testing is the only way to know."
   - "A NAAT on urine or a swab is the standard test. It's reliable from about 2 weeks after sex."
   - "Chlamydia is curable. A clinician prescribes the treatment, and partners need treatment too."
@@ -33,6 +33,10 @@ faq:
     a: "Yes. Treatment doesn't make you immune. Reinfection is common, often from a partner who wasn't treated, which is why the CDC advises retesting about 3 months after treatment."
 sources:
   - publisher: "Centers for Disease Control and Prevention"
+    title: "Sexually Transmitted Infections Surveillance, 2024 (Provisional)"
+    year: 2025
+    url: "https://www.cdc.gov/sti-statistics/annual/index.html"
+  - publisher: "Centers for Disease Control and Prevention"
     title: "Sexually Transmitted Infections Treatment Guidelines, 2021: Chlamydial Infections"
     year: 2021
     url: "https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm"
@@ -50,7 +54,7 @@ sources:
     url: "https://www.who.int/news-room/fact-sheets/detail/chlamydia"
 related: []
 published: 2026-10-31
-updated: 2026-10-31
+updated: 2026-12-08
 ---
 
 ## What is chlamydia?
@@ -59,7 +63,7 @@ Chlamydia is an infection caused by the bacterium *Chlamydia trachomatis*. It sp
 
 It can infect the cervix, urethra, rectum, throat and, rarely, the eyes.
 
-It's the most commonly reported bacterial STD in the US. The CDC counted 1,648,568 cases in 2023, and 55.8% of them were in people aged 15 to 24.
+It's the most commonly reported bacterial STD in the US. The CDC counted about 1.5 million cases in 2024 (provisional), down 8% from 2023. In 2023, 55.8% of cases were in people aged 15 to 24.
 
 ## Symptoms
 

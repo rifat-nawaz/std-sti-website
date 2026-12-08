@@ -13,20 +13,21 @@ import { WINDOW_PERIODS, NOT_IN_CALCULATOR } from '../../data/windowPeriods';
   <script type="application/json" data-rows set:html={JSON.stringify(WINDOW_PERIODS)} />
 </section>
 <script>
+  import { localISODate, parseISODate, startOfDay, daysBetween, testStatus } from '../../lib/windowDates';
   type Row = { name: string; test: string; earliest: number; reliable: number; link: string; note?: string };
   document.querySelectorAll<HTMLElement>('[data-wp]').forEach((root) => {
     const rows: Row[] = JSON.parse(root.querySelector('[data-rows]')!.textContent || '[]');
     const input = root.querySelector<HTMLInputElement>('#wp-date')!;
     const out = root.querySelector<HTMLElement>('[data-out]')!;
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    input.max = today.toISOString().slice(0, 10);
+    const today = startOfDay(new Date());
+    input.max = localISODate(today);
     const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     input.addEventListener('change', () => {
       if (!input.value) { out.innerHTML = ''; return; }
-      const [y, m, d] = input.value.split('-').map(Number);
-      const exp = new Date(y, m - 1, d);
-      const days = Math.round((today.getTime() - exp.getTime()) / 86400000);
+      const exp = parseISODate(input.value);
+      if (!exp) { out.innerHTML = '<div class="row">Enter a valid date.</div>'; return; }
+      const days = daysBetween(exp, today);
       if (days < 0) { out.innerHTML = '<div class="row">Choose a date that is today or earlier.</div>'; return; }
       let html = '';
       if (days <= 3) {
@@ -34,13 +35,12 @@ import { WINDOW_PERIODS, NOT_IN_CALCULATOR } from '../../data/windowPeriods';
       }
       html += `<div class="row"><b>${days} day${days === 1 ? '' : 's'} since exposure</b>Dates below are for each test type.</div>`;
       for (const r of rows) {
-        const early = new Date(exp); early.setDate(early.getDate() + r.earliest);
-        const rel = new Date(exp); rel.setDate(rel.getDate() + r.reliable);
-        const status = days >= r.reliable
+        const st = testStatus(exp, days, r.earliest, r.reliable);
+        const status = st.kind === 'reliable'
           ? '<span class="ok">A test now is reliable for most people.</span>'
-          : days >= r.earliest
-            ? `<span class="wait">You can test now, but a negative result should be repeated on or after ${fmt(rel)}.</span>`
-            : `<span class="wait">Too early. Earliest useful test: ${fmt(early)}.</span>`;
+          : st.kind === 'repeat'
+            ? `<span class="wait">You can test now, but a negative result should be repeated on or after ${fmt(st.retestOn)}.</span>`
+            : `<span class="wait">Too early. Earliest useful test: ${fmt(st.earliestOn)}.</span>`;
         html += `<div class="row"><b><a href="${r.link}">${esc(r.name)}</a>: ${esc(r.test)}</b>${status}${r.note ? `<br><small>${esc(r.note)}</small>` : ''}</div>`;
       }
       out.innerHTML = html;

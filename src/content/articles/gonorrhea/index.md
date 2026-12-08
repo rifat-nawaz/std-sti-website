@@ -11,7 +11,7 @@ affiliate: light
 offer: k1
 answer: "Gonorrhea is a bacterial STD that can infect the genitals, throat and rectum. It often causes <strong>no symptoms</strong>, especially in women and in the throat. It's found with a urine or swab test and is <strong>curable</strong> with treatment from a clinician."
 takeaways:
-  - "About 600,000 cases were reported in the US in 2023, the second most common reportable STD."
+  - "About 543,000 cases were reported in the US in 2024, the second most common reportable STD."
   - "Throat and rectal infections rarely cause symptoms and need their own swabs."
   - "Gonorrhea is curable, but only a clinician can choose a treatment that still works."
   - "The bacteria are becoming resistant to antibiotics, so follow-up testing matters."
@@ -26,6 +26,10 @@ faq:
   - q: "Can you get gonorrhea from kissing?"
     a: "Gonorrhea spreads mainly through oral, vaginal and anal sex. Research suggests deep kissing might pass throat gonorrhea in some cases, but this isn't fully proven."
 sources:
+  - publisher: "Centers for Disease Control and Prevention"
+    title: "Sexually Transmitted Infections Surveillance, 2024 (Provisional)"
+    year: 2025
+    url: "https://www.cdc.gov/sti-statistics/annual/index.html"
   - publisher: "Centers for Disease Control and Prevention"
     title: "Sexually Transmitted Infections Treatment Guidelines, 2021: Gonococcal Infections Among Adolescents and Adults"
     year: 2021
@@ -46,7 +50,7 @@ related:
   - chlamydia/index
   - std-testing/window-period
 published: 2026-10-31
-updated: 2026-10-31
+updated: 2026-12-08
 ---
 
 ## What is gonorrhea?
