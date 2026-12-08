@@ -1,23 +1,24 @@
 // One place for every site-wide value. Change the brand here and it updates everywhere.
 export const SITE = {
-  name: '[Site Name]',
-  shortName: '[Site Name]',
-  url: 'https://www.example.com',
+  name: 'Clear STD Answers',
+  shortName: 'Clear STD Answers',
+  url: 'https://clearstdanswers.info',
   tagline: 'Clear, judgment-free answers about STDs',
   description:
     'Plain-language guides to STD symptoms, testing and prevention for people in the US, fact-checked against CDC, WHO and USPSTF guidance.',
   editorialTeam: 'Editorial Team',
   language: 'en-US',
-  launchDate: '2027-08-09',
   // Date shown on the policy pages. Change it whenever a policy changes.
   policiesUpdated: '2026-10-31',
-  // Business details. Required before launch: the build prints a warning while any
-  // value still starts with "[", and `npm run check:launch` fails.
+  // Operator details. There is no registered company: the site is run as an independent
+  // affiliate publication under its own name. If a company or DBA is registered later,
+  // put its exact legal name in legalName. The build fails while any value starts with "[".
   company: {
-    legalName: '[Company legal name]',
-    address: '[Street address, City, State ZIP]',
-    email: '[contact email]',
-    privacyEmail: '[privacy email]',
+    legalName: 'Clear STD Answers',
+    address: 'New York, USA',
+    state: 'New York',
+    email: 'hello@clearstdanswers.info',
+    privacyEmail: 'hello@clearstdanswers.info',
   },
   // Contact form endpoint (Formspree, Netlify Forms, Cloudflare Worker...). Leave empty
   // until hosting is chosen; the Contact page then shows the email address only.
