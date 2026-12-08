@@ -3,6 +3,7 @@ import Base from './Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Byline from '../components/Byline.astro';
 import Summary from '../components/Summary.astro';
+import ShareBar from '../components/ShareBar.astro';
 import Disclosure from '../components/Disclosure.astro';
 import NextStep from '../components/NextStep.astro';
 import Faq from '../components/Faq.astro';
@@ -91,7 +92,10 @@ if (d.faq.length) {
         <header class="page-head">
           {cond && <span class={`badge ${cond.statusTone}`}>{cond.name} · {cond.status}</span>}
           <h1>{d.title}</h1>
-          <Byline updated={d.updated} />
+          <div class="head-meta">
+            <Byline updated={d.updated} />
+            <ShareBar title={d.title} url={absolute(path)} variant="compact" />
+          </div>
           {showDisclosure && <Disclosure />}
         </header>
         <Summary answer={d.answer} items={d.takeaways} />
@@ -101,6 +105,7 @@ if (d.faq.length) {
         <div class="prose" style="margin-top: 36px;">
           <slot />
         </div>
+        <ShareBar title={d.title} url={absolute(path)} />
         <SectionIndex entries={childEntries} heading={cond ? `Every ${cond.name.toLowerCase()} guide` : `All ${sectionName.toLowerCase()} pages`} />
         <NextStep condition={cond?.name} offer={d.offer} showOffer={showOffer} careFirst={careFirst} />
         <Faq items={d.faq} />
