@@ -18,7 +18,9 @@ for (const f of walk(DIST).filter((f) => f.endsWith('.html'))) {
   }
 }
 // Affiliate click URLs are skipped so we never register fake clicks.
-const skip = (u) => /(dpbolvw\.net|kqzyfj\.com|anrdoezrs\.net|jdoqocy\.com|tkqlhce\.com)\//.test(u);
+// Share buttons build links to sharing endpoints, which refuse automated visits.
+const skip = (u) => /(dpbolvw\.net|kqzyfj\.com|anrdoezrs\.net|jdoqocy\.com|tkqlhce\.com)\//.test(u)
+  || /^https:\/\/(www\.facebook\.com\/sharer|x\.com\/intent|www\.reddit\.com\/submit|wa\.me\/)/.test(u);
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const HEADERS = {
   'user-agent': UA,
