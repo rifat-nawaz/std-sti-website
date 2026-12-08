@@ -24,7 +24,7 @@ const featured = ['std-testing/window-period', 'guides/symptom-checker', 'std-te
 const schema = [{
   '@type': 'CollectionPage',
   name: 'All STD Guides',
-  url: `${SITE.url}/knowledge-care/`,
+  url: `${SITE.url}/all-std-guides/`,
   description: `Every ${SITE.name} guide to STD symptoms, testing and prevention, organized by topic.`,
   hasPart: sections.map((s) => ({ '@type': 'CollectionPage', name: s.name, url: `${SITE.url}/${s.key}/` })),
 }];

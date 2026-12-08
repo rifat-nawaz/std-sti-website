@@ -263,7 +263,7 @@ a.card:hover { border-color: var(--brand); box-shadow: 0 6px 20px rgba(10, 63, 6
 .panel a { color: var(--ink); text-decoration: none; line-height: 1.45; }
 .panel a:hover { color: var(--brand); text-decoration: underline; }
 
-/* All STD Guides page (/knowledge-care/) */
+/* All STD Guides page (/all-std-guides/) */
 .kc-search { margin-top: 24px; max-width: 640px; }
 .kc-search input { width: 100%; font: inherit; font-size: 17px; padding: 14px 18px; border: 1.5px solid var(--line-2); border-radius: 12px; background: #fff; min-height: 52px; }
 .kc-search input:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px rgba(14, 90, 94, .15); }
@@ -324,3 +324,4 @@ a.card:hover { border-color: var(--brand); box-shadow: 0 6px 20px rgba(10, 63, 6
 .finder-home p.small { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
 .finder-card-home { background: var(--brand-tint); border-color: var(--line-2); }
 .finder-card-home .finder-card-main b { color: var(--ink); }
+@media (max-width: 600px) { .hero-actions .btn { flex: 1 1 100%; justify-content: center; text-align: center; } }
