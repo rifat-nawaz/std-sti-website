@@ -23,17 +23,17 @@ const featured = ['std-testing/window-period', 'guides/symptom-checker', 'std-te
 
 const schema = [{
   '@type': 'CollectionPage',
-  name: 'Knowledge Care',
+  name: 'All STD Guides',
   url: `${SITE.url}/knowledge-care/`,
   description: `Every ${SITE.name} guide to STD symptoms, testing and prevention, organized by topic.`,
   hasPart: sections.map((s) => ({ '@type': 'CollectionPage', name: s.name, url: `${SITE.url}/${s.key}/` })),
 }];
 ---
-<Base title={`Knowledge Care: Every STD Guide in One Place | ${SITE.name}`} description={`Browse all ${all.length} ${SITE.name} guides to STD symptoms, testing, prevention and next steps, organized by condition and topic, with a quick search.`} schema={schema}>
+<Base title={`All STD Guides: Symptoms, Testing and Prevention | ${SITE.name}`} description={`Browse all ${all.length} ${SITE.name} guides to STD symptoms, testing, prevention and next steps, organized by condition and topic, with a quick search.`} schema={schema}>
   <section class="hero section tint" style="padding: 48px 0 40px;">
     <div class="wrap">
-      <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Knowledge Care' }]} />
-      <p class="eyebrow" style="margin-top: 18px;">Knowledge Care</p>
+      <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'All STD Guides' }]} />
+      <p class="eyebrow" style="margin-top: 18px;">All STD Guides</p>
       <h1>Every guide, in one place</h1>
       <p class="lede">{all.length} plain-language articles on STD symptoms, testing, prevention and what to do next. Each one is fact-checked against CDC, WHO and USPSTF guidance.</p>
       <form class="kc-search" role="search">
